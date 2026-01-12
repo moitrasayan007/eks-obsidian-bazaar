@@ -1,0 +1,11 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sBidLimit
+metadata:
+  name: bidlimit-default
+spec:
+  match:
+    kinds:
+      - apiGroups: ["market.obsidianbazaar.io"]
+        kinds: ["Bid"]
+  parameters:
+    maxBid: 100

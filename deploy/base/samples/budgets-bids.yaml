@@ -1,0 +1,39 @@
+apiVersion: market.obsidianbazaar.io/v1alpha1
+kind: Budget
+metadata:
+  name: merchant-a
+  namespace: merchants
+spec:
+  tokens: 50
+  maxBid: 40
+  serviceName: merchant-a
+---
+apiVersion: market.obsidianbazaar.io/v1alpha1
+kind: Budget
+metadata:
+  name: merchant-b
+  namespace: merchants
+spec:
+  tokens: 20
+  maxBid: 10
+  serviceName: merchant-b
+---
+apiVersion: market.obsidianbazaar.io/v1alpha1
+kind: Bid
+metadata:
+  name: merchant-a-epoch-001
+  namespace: merchants
+spec:
+  serviceName: merchant-a
+  amount: 30
+  epoch: "001"
+---
+apiVersion: market.obsidianbazaar.io/v1alpha1
+kind: Bid
+metadata:
+  name: merchant-b-epoch-001
+  namespace: merchants
+spec:
+  serviceName: merchant-b
+  amount: 12
+  epoch: "001"

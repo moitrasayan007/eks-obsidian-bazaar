@@ -1,0 +1,27 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: k8sbidlimit
+spec:
+  crd:
+    spec:
+      names:
+        kind: K8sBidLimit
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            maxBid:
+              type: integer
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package k8sbidlimit
+
+        violation[{"msg": msg}] {
+          input.review.kind.kind == "Bid"
+          max := input.parameters.maxBid
+          amount := input.review.object.spec.amount
+          amount > max
+          msg := sprintf("bid amount %v exceeds maxBid %v", [amount, max])
+        }

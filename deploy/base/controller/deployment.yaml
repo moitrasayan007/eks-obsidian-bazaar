@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: market-controller
+  namespace: obsidian-bazaar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: market-controller
+  template:
+    metadata:
+      labels:
+        app: market-controller
+    spec:
+      serviceAccountName: market-controller
+      containers:
+        - name: controller
+          image: ghcr.io/obsidian-bazaar/market-controller:latest
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--metrics-bind-address=:8080"
+            - "--health-probe-bind-address=:8081"
+          ports:
+            - name: metrics
+              containerPort: 8080
+            - name: health
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: health
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health

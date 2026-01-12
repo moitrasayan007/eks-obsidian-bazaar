@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: obsidian-bazaar
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: merchants
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: litmus

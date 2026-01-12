@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: immudb
+  namespace: obsidian-bazaar
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: immudb
+  template:
+    metadata:
+      labels:
+        app: immudb
+    spec:
+      containers:
+        - name: immudb
+          image: codenotary/immudb:1.7.1
+          ports:
+            - containerPort: 3322
+            - containerPort: 8080
+          env:
+            - name: IMMUDB_ADMIN_PASSWORD
+              value: "immudb"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: immudb
+  namespace: obsidian-bazaar
+spec:
+  selector:
+    app: immudb
+  ports:
+    - name: grpc
+      port: 3322
+      targetPort: 3322
+    - name: http
+      port: 8080
+      targetPort: 8080

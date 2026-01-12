@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ledger-writer
+  namespace: obsidian-bazaar
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: ledger-writer
+              image: codenotary/immudb:1.7.1
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  immuclient login immudb --username=immudb --password=immudb --host=immudb --port=3322
+                  immuclient set auction_epoch_$(date +%s) "market heartbeat"

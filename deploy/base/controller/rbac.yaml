@@ -1,0 +1,49 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: market-controller
+rules:
+  - apiGroups:
+      - market.obsidianbazaar.io
+    resources:
+      - budgets
+      - bids
+    verbs:
+      - get
+      - list
+      - watch
+      - update
+      - patch
+  - apiGroups:
+      - market.obsidianbazaar.io
+    resources:
+      - budgets/status
+      - bids/status
+    verbs:
+      - get
+      - update
+      - patch
+  - apiGroups:
+      - ""
+    resources:
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: market-controller
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: market-controller
+subjects:
+  - kind: ServiceAccount
+    name: market-controller
+    namespace: obsidian-bazaar

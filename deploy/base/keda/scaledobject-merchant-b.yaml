@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: merchant-b-scaler
+  namespace: merchants
+spec:
+  scaleTargetRef:
+    name: merchant-b
+  minReplicaCount: 1
+  maxReplicaCount: 5
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.obsidian-bazaar.svc.cluster.local:9090
+        metricName: market_allocation_tokens
+        query: sum(market_allocation_tokens{service="merchant-b"})
+        threshold: "1"

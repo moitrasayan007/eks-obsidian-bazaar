@@ -1,0 +1,43 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: bids.market.obsidianbazaar.io
+spec:
+  group: market.obsidianbazaar.io
+  scope: Namespaced
+  names:
+    plural: bids
+    singular: bid
+    kind: Bid
+    shortNames:
+      - bid
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required:
+                - serviceName
+                - amount
+              properties:
+                serviceName:
+                  type: string
+                amount:
+                  type: integer
+                  minimum: 1
+                epoch:
+                  type: string
+            status:
+              type: object
+              properties:
+                accepted:
+                  type: boolean
+                reason:
+                  type: string

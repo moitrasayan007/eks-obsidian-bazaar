@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespaces.yaml
+  - crds/budget.yaml
+  - crds/bid.yaml
+  - controller/serviceaccount.yaml
+  - controller/rbac.yaml
+  - controller/deployment.yaml
+  - ledger/immudb.yaml
+  - ledger/ledger-writer.yaml
+  - observability/otel-collector.yaml
+  - observability/prometheus.yaml
+  - policies/constrainttemplate-bidlimit.yaml
+  - policies/constraint-bidlimit.yaml
+  - chaos/litmus-admin.yaml
+  - chaos/chaosengine-sample.yaml
+  - keda/scaledobject-merchant-a.yaml
+  - keda/scaledobject-merchant-b.yaml
+  - samples/merchant-a.yaml
+  - samples/merchant-b.yaml
+  - samples/budgets-bids.yaml

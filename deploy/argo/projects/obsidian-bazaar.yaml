@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: obsidian-bazaar
+  namespace: argocd
+spec:
+  destinations:
+    - namespace: obsidian-bazaar
+      server: https://kubernetes.default.svc
+    - namespace: merchants
+      server: https://kubernetes.default.svc
+    - namespace: litmus
+      server: https://kubernetes.default.svc
+  sourceRepos:
+    - '*'
