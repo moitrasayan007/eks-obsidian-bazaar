@@ -24,6 +24,15 @@ Prereqs (install once):
 - KEDA
 - LitmusChaos
 
+Install operators (examples):
+```bash
+kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/v3.14.0/deploy/gatekeeper.yaml
+kubectl apply -f https://github.com/kedacore/keda/releases/download/v2.12.1/keda-2.12.1.yaml
+kubectl apply -f https://litmuschaos.github.io/litmus/litmus-operator-v3.0.0.yaml
+```
+
+More details: see `OPERATOR-INSTALL.md`.
+
 1) Create an EKS cluster with a managed node group.
 2) Install Argo CD (or apply `deploy/` manually).
 3) Apply base manifests:
